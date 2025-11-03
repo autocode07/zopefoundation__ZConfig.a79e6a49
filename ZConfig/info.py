@@ -166,10 +166,14 @@ class KeyInfo(BaseKeyInfo):
             self._default = vi
 
     def computedefault(self, keytype):
-        self.prepare_raw_defaults()
-        for k, vi in self._rawdefaults.items():
-            key = ValueInfo(k, vi.position).convert(keytype)
-            self.add_valueinfo(vi, key)
+        """TODO: Implement this function"""
+        if self.name == "+":
+            self.prepare_raw_defaults()
+            if self._rawdefaults:
+                # For KeyInfo, we only take the first key-value pair since maxOccurs = 1
+                k, vi = next(iter(self._rawdefaults.items()))
+                key = ValueInfo(k, vi.position).convert(keytype)
+                self.add_valueinfo(vi, key)
 
     def getdefault(self):
         # Use copy.copy() to make sure we don't allow polution of
