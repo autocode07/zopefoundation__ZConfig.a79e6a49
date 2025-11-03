@@ -101,7 +101,6 @@ def printContents(name, info, file=None):
         print('</dd>', file=out)
     else:
         print('<dt><b>',info.name, '</b>', '(%s)' % dt(info.datatype), file=out)
-        default = info.getdefault()
         if isinstance(default, ValueInfo):
             print('(default: %r)' % esc(default.value), file=out)
         elif default is not None:
