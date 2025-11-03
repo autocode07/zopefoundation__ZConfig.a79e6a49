@@ -145,12 +145,6 @@ class KeyInfo(BaseKeyInfo):
 
     _default = None
 
-    def __init__(self, name, datatype, minOccurs, handler, attribute):
-        BaseKeyInfo.__init__(self, name, datatype, minOccurs, 1,
-                             handler, attribute)
-        if self.name == "+":
-            self._default = OrderedDict()
-
     def add_valueinfo(self, vi, key):
         if self.name == "+":
             if key in self._default:
@@ -164,6 +158,12 @@ class KeyInfo(BaseKeyInfo):
                 "cannot set more than one default to key with maxOccurs == 1")
         else:
             self._default = vi
+
+    def __init__(self, name, datatype, minOccurs, handler, attribute):
+        BaseKeyInfo.__init__(self, name, datatype, minOccurs, 1,
+                             handler, attribute)
+        if self.name == "+":
+            self._default = OrderedDict()
 
     def computedefault(self, keytype):
         self.prepare_raw_defaults()
