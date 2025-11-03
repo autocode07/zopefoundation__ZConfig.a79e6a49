@@ -92,7 +92,7 @@ class BaseInfo(object):
         return False
 
 
-class BaseKeyInfo(AbstractBaseClass, BaseInfo):
+class BaseKeyInfo(BaseInfo):
 
     _rawdefaults = None
 
