@@ -1,0 +1,13 @@
+*.pyc
+*.egg-info
+__pycache__
+.cache/
+.tox/
+.installed.cfg
+bin/
+develop-eggs/
+eggs/
+parts/
+doc/_build
+htmlcov/
+.coverage
