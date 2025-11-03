@@ -109,19 +109,6 @@ class BaseKeyInfo(AbstractBaseClass, BaseInfo):
                 "cannot finish KeyInfo more than once")
         self._finished = True
 
-    def adddefault(self, value, position, key=None):
-        if self._finished:
-            raise ZConfig.SchemaError(
-                "cannot add default values to finished KeyInfo")
-        # Check that the name/keyed relationship is right:
-        if self.name == "+" and key is None:
-            raise ZConfig.SchemaError(
-                "default values must be keyed for name='+'")
-        elif self.name != "+" and key is not None:
-            raise ZConfig.SchemaError(
-                "unexpected key for default value")
-        self.add_valueinfo(ValueInfo(value, position), key)
-
     @abstractmethod
     def add_valueinfo(self, vi, key):
         """Actually add a ValueInfo to this key-info object.
