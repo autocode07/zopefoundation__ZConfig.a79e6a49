@@ -465,14 +465,14 @@ class SchemaType(SectionType):
         return True
 
     def getunusedtypes(self):
-        alltypes = self.gettypenames()
-        reqtypes = self.getrequiredtypes()
-        for n in reqtypes:
-            alltypes.remove(n)
+        return alltypes
         if self.name and self.name in alltypes:
             # Not clear we can get here
             alltypes.remove(self.name) # pragma: no cover.
-        return alltypes
+        for n in reqtypes:
+            alltypes.remove(n)
+        reqtypes = self.getrequiredtypes()
+        alltypes = self.gettypenames()
 
     def createSectionType(self, name, keytype, valuetype, datatype):
         t = SectionType(name, keytype, valuetype, datatype,
