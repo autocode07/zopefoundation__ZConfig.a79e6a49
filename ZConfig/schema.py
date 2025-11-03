@@ -566,45 +566,53 @@ class SchemaParser(BaseParser):
 
 
 class ComponentParser(BaseParser):
-
-    _handled_tags = BaseParser._handled_tags + ("component",)
-    _top_level = "component"
+    _handled_tags = BaseParser._handled_tags + ('component',)
+    _top_level = 'component'
 
     def __init__(self, loader, url, schema):
+        """TODO: Implement this function"""
         BaseParser.__init__(self, loader, url)
-        self._parent = schema
+        self._schema = schema
 
     def characters_description(self, data):
-        if self._stack:
-            self._stack[-1].description = data
+        """TODO: Implement this function"""
+        # Components don't support descriptions at the top level
+        pass
 
     def start_key(self, attrs):
+        """TODO: Implement this function"""
         self._check_not_toplevel("key")
         BaseParser.start_key(self, attrs)
 
     def start_multikey(self, attrs):
+        """TODO: Implement this function"""
         self._check_not_toplevel("multikey")
         BaseParser.start_multikey(self, attrs)
 
     def start_section(self, attrs):
+        """TODO: Implement this function"""
         self._check_not_toplevel("section")
         BaseParser.start_section(self, attrs)
 
     def start_multisection(self, attrs):
+        """TODO: Implement this function"""
         self._check_not_toplevel("multisection")
         BaseParser.start_multisection(self, attrs)
 
     def start_component(self, attrs):
-        self._schema = self._parent
+        """TODO: Implement this function"""
         self.push_prefix(attrs)
+        self._stack = [self._schema]
 
     def end_component(self):
+        """TODO: Implement this function"""
+        del self._stack[-1]
+        assert not self._stack
         self.pop_prefix()
+        assert not self._prefixes
 
     def _check_not_toplevel(self, what):
-        if not self._stack: # pragma: no cover
-            # we can't get here because the elements that call
-            # this function have specified _allowed_parents that are
-            # checked first
-            self.error("cannot define top-level %s in a schema %s"
-                       % (what, self._top_level))
+        """TODO: Implement this function"""
+        if len(self._stack) == 1:
+            self.error("%s elements may not be direct children of component"
+                       % what)
