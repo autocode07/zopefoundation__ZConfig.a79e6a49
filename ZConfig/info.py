@@ -165,12 +165,6 @@ class KeyInfo(BaseKeyInfo):
         else:
             self._default = vi
 
-    def computedefault(self, keytype):
-        self.prepare_raw_defaults()
-        for k, vi in self._rawdefaults.items():
-            key = ValueInfo(k, vi.position).convert(keytype)
-            self.add_valueinfo(vi, key)
-
     def getdefault(self):
         # Use copy.copy() to make sure we don't allow polution of
         # our internal data without having to worry about both the
